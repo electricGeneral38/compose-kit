@@ -35,7 +35,8 @@ kotlin {
 dependencies {
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
-    implementation(libs.androidx.compose.ui)
+    // Modifier, Shape, and Color are part of this library's public component APIs.
+    api(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.animation)
     implementation(libs.androidx.compose.runtime.saveable)
     implementation(libs.androidx.compose.material3)

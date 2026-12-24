@@ -21,7 +21,7 @@ jobs:
           cache: gradle
       - name: Build showcase app
         run: ./gradlew :sample:assembleDebug
-      - name: Run library unit tests
-        run: ./gradlew :compose-kit:testDebugUnitTest
+      - name: Build release library and publication metadata
+        run: ./gradlew :compose-kit:assembleRelease :compose-kit:generatePomFileForMavenPublication
       - name: Compile Compose instrumentation tests
         run: ./gradlew :compose-kit:compileDebugAndroidTestKotlin

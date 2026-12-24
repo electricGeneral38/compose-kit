@@ -1,5 +1,10 @@
 # Compose Kit
 
+[![Android CI](https://github.com/electricGeneral38/compose-kit/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/electricGeneral38/compose-kit/actions/workflows/android.yml)
+[![Latest release](https://img.shields.io/github/v/release/electricGeneral38/compose-kit?include_prereleases)](https://github.com/electricGeneral38/compose-kit/releases)
+[![License](https://img.shields.io/github/license/electricGeneral38/compose-kit)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/electricGeneral38/compose-kit?style=social)](https://github.com/electricGeneral38/compose-kit/stargazers)
+
 Small, practical Material 3 building blocks for Jetpack Compose. Compose Kit focuses on polished loading, input, and content-state patterns that are easy to theme and adapt.
 
 > **Status:** Early development. APIs may change before the first stable release. The source is available under the MIT License.
@@ -108,9 +113,13 @@ On Windows PowerShell, use `gradlew.bat` instead of `./gradlew`. To run UI tests
 
 The library and showcase compile against API 37. CI builds the sample and compiles instrumentation-test sources; run the instrumentation suite locally on an API 36 emulator.
 
+The current CI workflow also builds the release AAR and generates Maven publication metadata so packaging problems are caught before a release.
+
 ## Contributing
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), the [bug report](https://github.com/electricGeneral38/compose-kit/issues/new?template=bug_report.yml) and [feature request](https://github.com/electricGeneral38/compose-kit/issues/new?template=feature_request.yml) forms. Keep components focused, avoid unnecessary dependencies, and document public API behavior. By contributing, you agree that your contributions are distributed under the repository's MIT License.
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security concerns, see [SECURITY.md](SECURITY.md). Release history is tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
