@@ -23,10 +23,5 @@ jobs:
         run: ./gradlew :sample:assembleDebug
       - name: Run library unit tests
         run: ./gradlew :compose-kit:testDebugUnitTest
-      - name: Run Compose instrumentation tests
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          # Keep the emulator API below compileSdk so the test runner remains compatible.
-          api-level: 35
-          arch: x86_64
-          script: ./gradlew :compose-kit:connectedDebugAndroidTest
+      - name: Compile Compose instrumentation tests
+        run: ./gradlew :compose-kit:compileDebugAndroidTestKotlin

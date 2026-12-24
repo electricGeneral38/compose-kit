@@ -81,7 +81,7 @@ On Windows PowerShell, use `gradlew.bat` instead of `./gradlew`. To run UI tests
 ./gradlew :compose-kit:connectedDebugAndroidTest
 ```
 
-The library and showcase compile against API 37. CI runs instrumentation tests on API 35.
+The library and showcase compile against API 37. CI builds the sample and compiles instrumentation-test sources; run the instrumentation suite locally on an API 36 emulator.
 
 ## Contributing
 
