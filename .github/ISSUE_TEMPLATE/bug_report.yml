@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem with a Compose Kit component.
+title: "bug: "
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: ShimmerEffect / OtpInputField / ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: Include a minimal Compose snippet where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Android, Compose, and Compose Kit versions
+    validations:
+      required: true

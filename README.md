@@ -28,7 +28,7 @@ compose-kit/
 
 ## Use locally
 
-The library is not published to Maven Central yet. For now, clone the repository and include the `compose-kit` module in your Android project (or use the sample app to explore it). A published coordinate will be added after the API and release pipeline are stable.
+The library is not published to Maven Central yet. For now, clone the repository and include the `compose-kit` module in your Android project (or use the sample app to explore it). The [v0.1.0-alpha.1 GitHub release](https://github.com/electricGeneral38/compose-kit/releases/tag/v0.1.0-alpha.1) also includes a preview AAR. Publishing prerequisites and the manual release process are in [PUBLISHING.md](PUBLISHING.md).
 
 ```kotlin
 // settings.gradle.kts in a consuming project
@@ -44,19 +44,44 @@ dependencies {
 }
 ```
 
-## Quick example
+## Component examples
 
 ```kotlin
 @Composable
-fun LoadingProfile() {
-    ShimmerEffect(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(96.dp),
-        shape = RoundedCornerShape(16.dp),
-    )
+fun LoadingProfileCard() {
+    ShimmerEffect(Modifier.fillMaxWidth().height(96.dp))
 }
 ```
+
+```kotlin
+@Composable
+fun VerificationCode() {
+    var code by rememberSaveable { mutableStateOf("") }
+    OtpInputField(value = code, onValueChange = { code = it }, length = 6)
+}
+```
+
+```kotlin
+ExpandableCard(title = "Account details") {
+    Text("Your profile and preferences")
+}
+```
+
+```kotlin
+GradientButton(text = "Continue", onClick = { submitForm() })
+GradientButton(text = "Saving…", onClick = {}, loading = true)
+```
+
+```kotlin
+EmptyStateView(
+    title = "No saved items",
+    description = "Add an item to see it here.",
+    actionLabel = "Browse",
+    onAction = { openCatalog() },
+)
+```
+
+These are composable snippets; add the corresponding Compose imports and keep callbacks/state in your screen or state holder.
 
 ## Run the sample
 
@@ -85,7 +110,7 @@ The library and showcase compile against API 37. CI builds the sample and compil
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep components focused, avoid unnecessary dependencies, and document public API behavior. By contributing, you agree that your contributions are distributed under the repository's MIT License.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), the [bug report](https://github.com/electricGeneral38/compose-kit/issues/new?template=bug_report.yml) and [feature request](https://github.com/electricGeneral38/compose-kit/issues/new?template=feature_request.yml) forms. Keep components focused, avoid unnecessary dependencies, and document public API behavior. By contributing, you agree that your contributions are distributed under the repository's MIT License.
 
 ## License
 
