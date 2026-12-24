@@ -26,8 +26,7 @@ jobs:
       - name: Run Compose instrumentation tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          # Compose is compiled with API 37; the test runtime stays on API 36
-          # until AndroidX Espresso supports API 37's input-manager changes.
-          api-level: 36
+          # Keep the emulator API below compileSdk so the test runner remains compatible.
+          api-level: 35
           arch: x86_64
           script: ./gradlew :compose-kit:connectedDebugAndroidTest
