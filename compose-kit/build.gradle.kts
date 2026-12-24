@@ -1,6 +1,11 @@
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.maven.publish)
 }
 
 android {
@@ -40,4 +45,41 @@ dependencies {
     androidTestImplementation(composeBom)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+mavenPublishing {
+    coordinates("io.github.electricgeneral38", "compose-kit", "0.1.0-alpha.1")
+    publishToMavenCentral()
+    signAllPublications()
+    configure(
+        AndroidSingleVariantLibrary(
+            javadocJar = JavadocJar.Empty(),
+            sourcesJar = SourcesJar.Sources(),
+            variant = "release",
+        ),
+    )
+    pom {
+        name.set("Compose Kit")
+        description.set("Lightweight, customizable Material 3 UI components for Jetpack Compose.")
+        url.set("https://github.com/electricGeneral38/compose-kit")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/license/mit/")
+                distribution.set("repo")
+            }
+        }
+        developers {
+            developer {
+                id.set("electricGeneral38")
+                name.set("electricGeneral38")
+                url.set("https://github.com/electricGeneral38")
+            }
+        }
+        scm {
+            url.set("https://github.com/electricGeneral38/compose-kit")
+            connection.set("scm:git:https://github.com/electricGeneral38/compose-kit.git")
+            developerConnection.set("scm:git:ssh://git@github.com/electricGeneral38/compose-kit.git")
+        }
+    }
 }
