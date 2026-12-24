@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -92,5 +93,34 @@ class ComposeKitComponentsTest {
         }
 
         composeRule.onNodeWithContentDescription("Continue, loading").assertExists()
+    }
+
+    @Test
+    fun disabledButtonIsNotEnabled() {
+        composeRule.setContent {
+            MaterialTheme {
+                GradientButton(text = "Unavailable", onClick = {}, enabled = false)
+            }
+        }
+
+        composeRule.onNodeWithText("Unavailable").assertIsNotEnabled()
+    }
+
+    @Test
+    fun emptyStateActionRunsCallback() {
+        var clicked = false
+        composeRule.setContent {
+            MaterialTheme {
+                EmptyStateView(
+                    title = "No items",
+                    description = "Try again later.",
+                    actionLabel = "Retry",
+                    onAction = { clicked = true },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Retry").performClick()
+        composeRule.runOnIdle { assertTrue(clicked) }
     }
 }
